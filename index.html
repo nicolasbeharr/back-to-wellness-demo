@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Back to Wellness PR · Lcda. Carolyn Landrau, Nutricionista-Dietista en Guaynabo</title>
-<meta name="description" content="Terapia médico-nutricional, nutrición deportiva y bienestar integral con la Lcda. Carolyn Landrau. 17 años de experiencia. Citas en Guaynabo y por Practice Better.">
+<meta name="description" content="Nutrición clínica y nutrición deportiva con la Lcda. Carolyn Landrau, nutricionista-dietista licenciada desde 2008. Citas en Guaynabo y Bayamón por Practice Better.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="author" content="Nicolás Behar">
 <!-- Demo hecha por Nicolás Behar (Servicios IA), dic 2026. Vista previa: no es el sitio final. -->
@@ -144,74 +144,63 @@ h2{font-size:clamp(34px,4.4vw,58px)}
   .scan-progress{display:none}
 }
 
-/* ===== macros ===== */
-.macros{padding:120px 0;background:var(--cream)}
-.macros-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:56px}
-.energy{margin-bottom:28px}
-.energy-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:rgba(23,32,27,.08)}
-.energy-bar i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.energy-legend{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:10px;flex-wrap:wrap;gap:8px}
-.energy-legend b{color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.mcard{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 24px;display:flex;flex-direction:column;
-  opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
-.in .mcard{opacity:1;transform:none}
-.in .mcard:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(23,32,27,.45);border-color:transparent}
-.mcard{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-content:start}
-.mcard>*{grid-column:1/-1}
-.mcard .ico{grid-column:1;grid-row:1;width:34px;height:34px;display:grid;place-items:center;align-self:center}
-.mcard h3{grid-column:2;grid-row:1}
-.mcard .ico svg{width:32px;height:32px}
-.mcard h3{font-size:25px;margin-bottom:4px}
-.mcard .kcal{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
-.mcard p{font-size:15px;color:var(--muted);line-height:1.55}
-.mcard ul{list-style:none;margin-top:14px;display:grid;gap:7px;font-size:14px}
-.mcard li{display:flex;gap:8px;align-items:flex-start}
-.mcard li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;margin-top:8px;background:currentColor;opacity:.5}
-.mcard .src{margin-top:auto;padding-top:18px;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);margin-top:18px}
-.mcard .carol{margin-top:14px;font-family:var(--serif);font-weight:500;font-size:15px;color:var(--forest);line-height:1.4}
-.c-carb .kcal{color:#8f5314}
-.c-prot .kcal{color:#b4492a}
-.c-fat .kcal{color:#5f7a1f}
-.c-fib .kcal{color:#2f6b45}
-.c-h2o .kcal{color:#2b6a86}
-@media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.macros-head{grid-template-columns:1fr;gap:20px}}
-@media (max-width:600px){.cards{grid-template-columns:1fr}.macros{padding:80px 0}}
+/* ===== proceso ===== */
+.process{padding:120px 0;background:var(--cream)}
+.process-head{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:56px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;
+  opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.in .step-card{opacity:1;transform:none}
+.in .step-card:hover{transform:translateY(-2px);box-shadow:0 22px 44px -26px rgba(23,32,27,.45)}
+.step-card .num{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--forest-2);line-height:1}
+.step-card h3{font-size:25px;margin:18px 0 10px}
+.step-card p{font-size:15px;color:var(--muted)}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(2,1fr)}.process-head{grid-template-columns:1fr;gap:20px}}
+@media (max-width:600px){.steps{grid-template-columns:1fr}.process{padding:80px 0}}
 
 /* ===== services ===== */
 .services{padding:120px 0}
-.services-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:48px}
-.svc{grid-column:span 4;border-radius:var(--r);background:var(--cream);padding:30px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
-.svc:hover{transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(23,32,27,.5)}
-.svc h3{font-size:26px;margin:14px 0 10px}
-.svc p{font-size:15px;color:var(--muted)}
-.svc .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
-.svc.photo{grid-column:span 8;padding:0;display:grid;grid-template-columns:1fr 1fr;background:var(--forest);color:#f3efe4}
-.svc.photo .txt{padding:34px}
-.svc.photo p{color:rgba(243,239,228,.88)}
-.svc.photo .tag{color:var(--mango)}
-.svc.photo .pic{overflow:hidden;min-height:300px}
-.svc.photo .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.svc.photo:hover .pic img{transform:scale(1.03)}
-.svc.yoga{grid-column:span 4;padding:0;display:flex;flex-direction:column}
-.svc.yoga .pic{height:240px;overflow:hidden}.svc.yoga .pic img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .8s}
-.svc.yoga:hover .pic img{transform:scale(1.03)}
-.svc.yoga .txt{padding:26px 30px 30px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.pillar{border-radius:24px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pillar:hover{transform:translateY(-2px);box-shadow:0 18px 40px -28px rgba(23,32,27,.5)}
+.pillar .pic{aspect-ratio:16/9;overflow:hidden}
+.pillar .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pillar:hover .pic img{transform:scale(1.03)}
+.pillar .txt{padding:34px 34px 36px;display:flex;flex-direction:column;flex:1}
+.pillar .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
+.pillar h3{font-size:32px;margin:12px 0 14px}
+.pillar p{font-size:16px;color:var(--muted)}
+.pillar h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 0;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips span{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(31,92,93,.08);color:var(--forest);font-weight:600}
-.svc.photo .chips span{background:rgba(243,239,228,.12);color:#f3efe4}
-@media (max-width:1000px){.svc,.svc.photo,.svc.yoga{grid-column:span 12}.svc.photo{grid-template-columns:1fr}}
+.incl{list-style:none;margin-top:12px;display:grid;gap:8px;font-size:15px}
+.incl li{display:flex;gap:10px}
+.incl li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;margin-top:9px;background:var(--forest-2)}
+.pill-note{margin-top:auto;padding-top:24px;font-size:14px!important}
+.pillar.dark{background:var(--forest);color:#f3efe4}
+.pillar.dark p{color:rgba(243,239,228,.88)}
+.pillar.dark .tag{color:var(--mango)}
+.pillar.dark h4{color:#f3efe4}
+.pillar.dark .chips span{background:rgba(243,239,228,.12);color:#f3efe4}
+.pillar.dark .incl li::before{background:var(--mango)}
+@media (max-width:1000px){.pillars{grid-template-columns:1fr}.pillar .txt{padding:28px 24px 30px}}
 
 /* ===== about ===== */
 .about{padding:120px 0;background:var(--sage)}
-.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
-.big17{font-family:var(--serif);font-size:clamp(140px,18vw,260px);line-height:.85;color:var(--forest);letter-spacing:-.04em}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.about-side{position:sticky;top:110px}
+.big17{font-family:var(--serif);font-size:clamp(110px,13vw,190px);line-height:.85;color:var(--forest);letter-spacing:-.04em}
 .big17 small{display:block;font-size:22px;letter-spacing:0;font-family:var(--sans);font-weight:600;margin-top:16px}
-.about blockquote{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.38;margin:18px 0 26px}
-.timeline{display:grid;gap:0;border-top:1px solid rgba(23,32,27,.18)}
+.about blockquote{font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);line-height:1.38;margin-top:34px;padding-left:20px;border-left:3px solid var(--forest-2)}
+.about h2{font-size:clamp(30px,3.4vw,46px);margin:14px 0 24px}
+.bio{display:grid;gap:16px;font-size:17px;margin-bottom:40px}
+.timeline{display:grid;border-top:1px solid rgba(23,32,27,.18)}
 .timeline div{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid rgba(23,32,27,.18);font-size:15px}
 .timeline b{color:var(--forest)}
-@media (max-width:900px){.about .wrap{grid-template-columns:1fr;gap:24px}.timeline div{grid-template-columns:90px 1fr}}
+.media{margin-top:40px}
+.media h3{font-size:22px;margin-bottom:10px}
+.media p{font-size:15px;color:var(--muted)}
+@media (max-width:900px){.about .wrap{grid-template-columns:1fr;gap:24px}.about-side{position:static}.timeline div{grid-template-columns:96px 1fr}}
 
 /* ===== practice better ===== */
 .pb{padding:120px 0;background:var(--forest);color:#f3efe4}
@@ -263,7 +252,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .mcard{opacity:1;transform:none}
+  .step-card{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -278,7 +267,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
     </a>
     <nav aria-label="Principal"><ul>
       <li><a href="#escaner">Tu plato</a></li>
-      <li><a href="#macros">Macronutrientes</a></li>
+      <li><a href="#proceso">Cómo trabajamos</a></li>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#carolyn">Sobre Carolyn</a></li>
     </ul></nav>
@@ -291,14 +280,14 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
   <div class="wrap">
     <div>
             <h1 data-enter="2">De vuelta a tu bienestar, con <em>ciencia, pasión y corazón</em>.</h1>
-      <p class="lead" data-enter="3">Lcda. Carolyn Landrau, nutricionista-dietista licenciada en Guaynabo y Bayamón. Terapia médico-nutricional, nutrición deportiva y un enfoque integral que suma Ayurveda y yoga. Un plan hecho para tu cuerpo, tu condición y tu rutina, no una dieta de moda.</p>
+      <p class="lead" data-enter="3">Lcda. Carolyn Landrau, nutricionista-dietista licenciada en Guaynabo y Bayamón. Nutrición clínica para manejar tu condición y nutrición deportiva para rendir en tu deporte, con un plan que parte de evaluarte a ti, no de una dieta de moda.</p>
       <div class="hero-actions" data-enter="3">
         <a class="btn btn-main" href="#citas">Reservar cita
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-ghost" href="#escaner">Escanear un plato</a>
       </div>
       <div class="facts" data-enter="3">
-        <div><b>17</b><span>años de práctica</span></div>
+        <div><b>2008</b><span>ejerciendo desde</span></div>
         <div><b>6</b><span>planes médicos aceptados</span></div>
         <div><b>2024</b><span>ISA World Surfing Games</span></div>
       </div>
@@ -307,7 +296,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
       <img src="img/mercado.webp" alt="Puesto de frutas y vegetales tropicales frescos" width="1200" height="1648" fetchpriority="high">
       <div class="hero-badge">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#1f5c5d"/><circle cx="24" cy="24" r="14" fill="none" stroke="#f6f1e7" stroke-width="2"/><path d="M24 10v28M10 24h14" stroke="#dcdc4c" stroke-width="2.4"/></svg>
-        <p><strong>El método del plato</strong>Mitad vegetales, un cuarto proteína, un cuarto granos integrales.</p>
+        <p><strong>Cada plan empieza con una evaluación</strong>Tu historial, tus laboratorios y tu rutina deciden qué va en tu plato.</p>
       </div>
     </figure>
   </div>
@@ -319,18 +308,18 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
     <div class="wrap">
       <div class="scan-text">
                 <h2 id="scanTitle">El mismo almuerzo, otra decisión.</h2>
-        <p class="lead" id="scanLead">Baja despacio. La línea analiza el plato y lo convierte en uno balanceado, como lo armaría Carolyn en consulta.</p>
+        <p class="lead" id="scanLead">Baja despacio y mira cómo cambia el plato. Es solo un ejemplo: las porciones y los alimentos de tu plato se deciden en consulta, después de evaluarte.</p>
         <div class="readout" aria-live="polite">
-          <div class="chip"><span>Energía aprox.</span><b id="rKcal" class="bad">1,150 kcal</b></div>
-          <div class="chip"><span>Vegetales</span><b id="rVeg" class="bad">0 % del plato</b></div>
-          <div class="chip"><span>Cocción</span><b id="rCook" class="bad">Frito</b></div>
-          <div class="chip"><span>Fibra aprox.</span><b id="rFib" class="bad">4 g</b></div>
+          <div class="chip"><span>Vegetales</span><b data-a="Ausentes" data-b="Protagonistas" class="bad">Ausentes</b></div>
+          <div class="chip"><span>Cocción</span><b data-a="Frito" data-b="Horno y vapor" class="bad">Frito</b></div>
+          <div class="chip"><span>Granos</span><b data-a="Refinados" data-b="Integrales" class="bad">Refinados</b></div>
+          <div class="chip"><span>Proteína</span><b data-a="Procesada" data-b="Magra" class="bad">Procesada</b></div>
         </div>
         <div class="scan-actions">
           <button class="btn btn-scan" id="scanBtn" type="button"><span class="dot"></span>Escanear plato</button>
           <button class="btn btn-outline-light" id="resetBtn" type="button">Ver el original</button>
         </div>
-        <p class="quote">“Hay que dividir el plato en cuatro partes, dos espacios con vegetales… evitando lo frito y prefiriendo hacerlos al horno, a la parrilla y al vapor.”<cite>Lcda. Carolyn Landrau, en Primera Hora</cite></p>
+        <p class="quote">“Cuando calculamos calorías tomamos en cuenta el peso, la edad, el género y el factor de actividad física que se realiza y la intensidad.”<cite>Lcda. Carolyn Landrau, en Primera Hora</cite></p>
       </div>
       <div class="plate-wrap" id="plate">
         <div class="plate-ring"></div>
@@ -346,118 +335,75 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
         <div class="pin bad left" data-y="50" style="left:20%;top:50%"><span>Papas fritas</span></div>
         <div class="pin bad" data-y="36" style="left:62%;top:36%"><span>Huevo frito</span></div>
         <div class="pin bad" data-y="76" style="left:48%;top:76%"><span>Salsas y mayo</span></div>
-        <div class="pin good left" data-y="30" style="left:30%;top:30%"><span>½ vegetales</span></div>
-        <div class="pin good" data-y="55" style="left:76%;top:55%"><span>¼ proteína magra</span></div>
-        <div class="pin good" data-y="86" style="left:44%;top:86%"><span>¼ grano integral</span></div>
+        <div class="pin good left" data-y="30" style="left:30%;top:30%"><span>Vegetales</span></div>
+        <div class="pin good" data-y="55" style="left:76%;top:55%"><span>Proteína magra</span></div>
+        <div class="pin good" data-y="86" style="left:44%;top:86%"><span>Grano integral</span></div>
       </div>
     </div>
     <div class="scan-progress"><span>Original</span><span class="bar"><i></i></span><span>Balanceado</span></div>
   </div>
 </section>
 
-<section class="macros" id="macros">
+<section class="process" id="proceso">
   <div class="wrap">
-    <div class="macros-head">
-      <div>
-                <h2>Lo que tu cuerpo necesita, y para qué lo usa.</h2>
-      </div>
-      <div>
-        <div class="energy">
-          <div class="energy-bar" aria-hidden="true"><i style="background:#4fc1c1" data-w="55"></i><i style="background:#1f5c5d" data-w="18"></i><i style="background:#c9cc3f" data-w="27"></i></div>
-          <div class="energy-legend"><span><b>Carbohidratos</b> 45–65 %</span><span><b>Proteína</b> 10–35 %</span><span><b>Grasas</b> 20–35 %</span></div>
-        </div>
-        <p class="lead">Rangos de energía diaria recomendados para adultos. Tu porción exacta depende de tu peso, edad, actividad y condición: eso es lo que se calcula en consulta.</p>
-      </div>
+    <div class="process-head">
+      <h2>Ninguna dieta sirve para todos. Por eso empezamos por ti.</h2>
+      <p class="lead">Lo que lees en internet son reglas generales. Lo que tu cuerpo necesita depende de tu condición, tus medicamentos, tu actividad y tus metas, y eso solo se sabe con una evaluación profesional.</p>
     </div>
-    <div class="cards">
-      <article class="mcard c-carb">
-        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#b06a1c" stroke-width="2" stroke-linecap="round"><path d="M16 28V10"/><path d="M16 14c-4 0-6-3-6-6 4 0 6 3 6 6zM16 14c4 0 6-3 6-6-4 0-6 3-6 6zM16 21c-4 0-6-3-6-6 4 0 6 3 6 6zM16 21c4 0 6-3 6-6-4 0-6 3-6 6z"/><path d="M16 7V4"/></svg></div>
-        <h3>Carbohidratos</h3>
-        <p class="kcal">4 kcal por gramo</p>
-        <p>La fuente de energía preferida del cerebro y de los músculos durante el ejercicio.</p>
-        <ul><li>Mantienen la glucosa estable si son integrales</li><li>Llenan las reservas de glucógeno muscular</li><li>Traen fibra, vitaminas B y minerales</li></ul>
-        <p class="carol">“No le tengas miedo a los carbohidratos; son una fuente importante de energía.”</p>
-        <p class="src">Arroz integral, avena, batata, yautía, guineo, habichuelas</p>
-      </article>
-      <article class="mcard c-prot">
-        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#b4492a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c4-7 14-9 22-4l2 4-2 4c-8 5-18 3-22-4z"/><circle cx="22" cy="15" r="1.2" fill="#b4492a"/><path d="M12 12c1 2 1 6 0 8"/></svg></div>
-        <h3>Proteína</h3>
-        <p class="kcal">4 kcal por gramo</p>
-        <p>El material para construir y reparar músculo, enzimas, hormonas y defensas.</p>
-        <ul><li>0.8 g por kg al día en adultos sedentarios</li><li>1.2 a 2.0 g por kg en atletas</li><li>Mejor repartida en cada comida</li></ul>
-        <p class="carol">“Asegura buenas fuentes de proteína durante el día.”</p>
-        <p class="src">Pescado, pollo, pavo, huevo, habichuelas, lácteos bajos en grasa</p>
-      </article>
-      <article class="mcard c-fat">
-        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#5f7a1f" stroke-width="2" stroke-linecap="round"><path d="M16 4c-6 6-9 11-9 16a9 9 0 0018 0c0-5-3-10-9-16z"/><circle cx="16" cy="20" r="4"/></svg></div>
-        <h3>Grasas</h3>
-        <p class="kcal">9 kcal por gramo</p>
-        <p>Energía concentrada y parte de cada célula. Sin grasa no absorbes ciertas vitaminas.</p>
-        <ul><li>Absorben las vitaminas A, D, E y K</li><li>Forman hormonas y membranas celulares</li><li>Omega-3 a favor del corazón</li></ul>
-        <p class="carol">Prefiere las insaturadas y limita las fritas y las saturadas.</p>
-        <p class="src">Aguacate, aceite de oliva, nueces, almendras, salmón, sardinas</p>
-      </article>
-      <article class="mcard c-fib">
-        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#2f6b45" stroke-width="2" stroke-linecap="round"><path d="M6 26C10 14 18 8 27 5c-2 9-8 17-21 21z"/><path d="M6 26l11-11M12 20h5M16 16v-5"/></svg></div>
-        <h3>Fibra</h3>
-        <p class="kcal">14 g por cada 1,000 kcal</p>
-        <p>Un carbohidrato que no digieres, pero que tu intestino necesita a diario.</p>
-        <ul><li>Te mantiene satisfecho por más tiempo</li><li>Ayuda a controlar glucosa y colesterol</li><li>Alimenta la flora intestinal</li></ul>
-        <p class="carol">Por eso la mitad del plato son vegetales.</p>
-        <p class="src">Vegetales, frutas con cáscara, granos integrales, gandules</p>
-      </article>
-      <article class="mcard c-h2o">
-        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#2b6a86" stroke-width="2" stroke-linecap="round"><path d="M9 5h14l-2 22H11z"/><path d="M10 13c3 1.5 9 1.5 12 0"/></svg></div>
-        <h3>Agua</h3>
-        <p class="kcal">0 kcal, 100 % necesaria</p>
-        <p>Regula tu temperatura, apoya la función muscular y mantiene tu energía.</p>
-        <ul><li>Mujeres: unos 9 vasos de 8 oz al día</li><li>Hombres: unos 12 vasos de 8 oz al día</li><li>Guía práctica: la mitad de tu peso en onzas</li></ul>
-        <p class="carol">“Pequeños hábitos diarios pueden hacer una gran diferencia.”</p>
-        <p class="src">Más en días de calor, entrenamiento o carrera</p>
-      </article>
-    </div>
-    <p style="margin-top:28px;font-size:13px;color:var(--muted)">Fuentes: National Academies, Dietary Reference Intakes (rangos de energía, proteína 0.8 g/kg); ACSM, Academy of Nutrition and Dietetics y Dietitians of Canada, posición conjunta 2016 (proteína en atletas); Dietary Guidelines for Americans 2020–2025 (fibra). Citas de la Lcda. Landrau tomadas de sus publicaciones y de Primera Hora.</p>
+    <ol class="steps">
+      <li class="step-card">
+        <span class="num">01</span>
+        <h3>Evaluación</h3>
+        <p>Carolyn revisa tu historial médico, tus laboratorios, tus medicamentos, tus hábitos y lo que comes en un día normal.</p>
+      </li>
+      <li class="step-card">
+        <span class="num">02</span>
+        <h3>Análisis</h3>
+        <p>Con esa información se calculan tus requerimientos y se identifica qué ajustar primero según tu condición o tu deporte.</p>
+      </li>
+      <li class="step-card">
+        <span class="num">03</span>
+        <h3>Tu plan</h3>
+        <p>Un plan de alimentación basado en evidencia, hecho a tu medida, con alimentos que te gustan y que encuentras en Puerto Rico.</p>
+      </li>
+      <li class="step-card">
+        <span class="num">04</span>
+        <h3>Seguimiento</h3>
+        <p>Citas de seguimiento para medir tu progreso y ajustar el plan. Entre citas, tu plan y tus mensajes están en Practice Better.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <section class="services" id="servicios">
   <div class="wrap">
-        <h2 style="max-width:18ch">Un plan para tu condición, tu deporte o tu meta.</h2>
-    <div class="services-grid">
-      <article class="svc">
-        <span class="tag">Clínica</span>
-        <h3>Terapia médico-nutricional</h3>
-        <p>Plan basado en evidencia para manejar o prevenir condiciones, en coordinación con tu médico.</p>
-        <div class="chips"><span>Diabetes</span><span>Corazón</span><span>Gastrointestinal</span><span>Oncología</span><span>Metabólicas</span></div>
-      </article>
-      <article class="svc photo">
+    <h2 style="max-width:20ch">Dos especialidades, un mismo enfoque: tu salud.</h2>
+    <div class="pillars">
+      <article class="pillar">
+        <div class="pic"><img src="img/consulta.webp" alt="Consulta de nutrición con un plan escrito sobre la mesa" loading="lazy" width="1400" height="1179"></div>
         <div class="txt">
-          <span class="tag">Deporte</span>
-          <h3>Nutrición deportiva</h3>
-          <p>Nutricionista de la Federación de Surfing de PR en los ISA World Surfing Games 2024 en Arecibo. Hidratación, energía y recuperación para que rindas el día del evento y todos los demás.</p>
-          <div class="chips"><span>Surfing</span><span>Carreras 5K</span><span>Gimnasio</span><span>Adolescentes</span></div>
+          <span class="tag">Nutrición clínica</span>
+          <h3>Terapia médico-nutricional</h3>
+          <p>La alimentación como parte de tu tratamiento. Carolyn trabajó casi siete años como dietista clínica en Professional Hospital Guaynabo, y lleva esa experiencia a cada plan, en coordinación con tu médico.</p>
+          <h4>Condiciones que atiende</h4>
+          <div class="chips"><span>Diabetes</span><span>Condiciones cardiovasculares</span><span>Condiciones gastrointestinales</span><span>Nutrición oncológica</span><span>Desórdenes metabólicos</span><span>Control de peso</span></div>
+          <h4>Qué incluye</h4>
+          <ul class="incl"><li>Evaluación nutricional completa</li><li>Plan individual según tu diagnóstico</li><li>Educación para entender tu condición</li><li>Seguimiento y ajustes</li></ul>
+          <p class="pill-note">Acepta MMM, Medicare, Humana y MCS. Detalles en la sección de citas.</p>
         </div>
+      </article>
+      <article class="pillar dark">
         <div class="pic"><img src="img/surf.webp" alt="Surfista en una ola" loading="lazy" width="1800" height="953"></div>
-      </article>
-      <article class="svc">
-        <span class="tag">Peso</span>
-        <h3>Control de peso</h3>
-        <p>Sin dietas extremas: se calcula lo que tu cuerpo gasta y se construyen hábitos que puedas sostener.</p>
-        <div class="chips"><span>Adultos</span><span>Vegetarianos</span><span>Veganos</span></div>
-      </article>
-      <article class="svc yoga">
-        <div class="pic"><img src="img/yoga.webp" alt="Persona practicando yoga al aire libre" loading="lazy" width="1200" height="1800"></div>
         <div class="txt">
-          <span class="tag">Integral</span>
-          <h3>Ayurveda y yoga</h3>
-          <p>Formación en nutrición ayurvédica y yoga terapéutico en Kerala, India, unida a la ciencia de la nutrición.</p>
+          <span class="tag">Nutrición deportiva</span>
+          <h3>Para entrenar, competir y recuperar</h3>
+          <p>Nutricionista de la Federación de Surfing de PR en los ISA World Surfing Games 2024 en Arecibo, coordinadora de la certificación de nutrición deportiva del Colegio de Nutricionistas y Dietistas de PR y profesora de nutrición y rendimiento humano en Sagrado Corazón.</p>
+          <h4>Para quién</h4>
+          <div class="chips"><span>Atletas de alto rendimiento</span><span>Surfistas</span><span>Corredores</span><span>Gimnasio y fuerza</span><span>Atletas adolescentes</span></div>
+          <h4>Qué incluye</h4>
+          <ul class="incl"><li>Plan según tu deporte, tu temporada y tu horario de entrenamiento</li><li>Estrategia de hidratación</li><li>Plan para el día de competencia</li><li>Recuperación después de entrenar</li></ul>
+          <p class="pill-note">Atiende también en Athletic Training and Rehab Center, Bayamón.</p>
         </div>
-      </article>
-      <article class="svc">
-        <span class="tag">Grupos</span>
-        <h3>Charlas y bienestar corporativo</h3>
-        <p>Talleres para empresas, escuelas y eventos deportivos. Profesora en la Universidad del Sagrado Corazón.</p>
-        <div class="chips"><span>Empresas</span><span>Congresos</span><span>Eventos</span></div>
       </article>
     </div>
   </div>
@@ -465,16 +411,31 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
 
 <section class="about" id="carolyn">
   <div class="wrap">
-    <div class="big17">17<small>años sirviendo con ciencia, pasión y corazón</small></div>
-    <div>
-      <p class="eyebrow">Lcda. Carolyn Landrau, LND</p>
+    <div class="about-side">
+      <div class="big17">2008<small>sirviendo con ciencia, pasión y corazón</small></div>
       <blockquote>“La nutrición va mucho más allá de un plato: es ciencia, arte, cultura y, sobre todo, un puente para servir.”</blockquote>
+    </div>
+    <div class="about-main">
+      <p class="eyebrow">Lcda. Carolyn Landrau, LND</p>
+      <h2>Una atleta curiosa que convirtió la nutrición en su propósito.</h2>
+      <div class="bio">
+        <p>De joven, Carolyn era una atleta que coleccionaba revistas y artículos de nutrición, salud y bienestar. Esa curiosidad la llevó a estudiar Biología Humana en la UPR de Bayamón y luego Ciencias de Nutrición y Dietética en la UPR de Río Piedras, y a completar su internado en dietética en el VA Caribbean Healthcare System.</p>
+        <p>Desde 2008 ha trabajado en hospitales, programas comunitarios, bienestar corporativo y deporte. Ha acompañado a pacientes a recuperar su salud, a atletas a romper sus límites y a comunidades a reconectar con su bienestar. En 2021 fundó Back to Wellness PR, su práctica privada en Guaynabo.</p>
+        <p>Además de la nutrición clínica y deportiva, completó un programa de medicina ayurvédica y certificaciones en nutrición ayurvédica y yoga terapéutico en Kerala, India, que suman una mirada integral a su trabajo.</p>
+      </div>
       <div class="timeline">
-        <div><b>UPR</b><span>Bachillerato en Ciencias de Nutrición y Dietética, Río Piedras</span></div>
-        <div><b>Guías PR</b><span>Panel de expertos de las Guías Alimentarias de Puerto Rico 2015–2020</span></div>
-        <div><b>Hospital</b><span>Dietista clínica, Professional Hospital Guaynabo (2019–2026)</span></div>
-        <div><b>Surfing</b><span>Equipo de nutrición del Equipo Nacional en el Mundial ISA 2024</span></div>
-        <div><b>Docencia</b><span>Profesora de nutrición y rendimiento humano, Sagrado Corazón</span></div>
+        <div><b>2008–2010</b><span>Nutricionista en Bill's Kitchen, con pacientes que viven con VIH: evaluaciones, visitas al hogar y trabajo en equipo interdisciplinario.</span></div>
+        <div><b>2010–2017</b><span>Dietista en Telemedik: manejo de enfermedades crónicas, coaching por teléfono y programas de bienestar corporativo. Preceptora de internos de dietética.</span></div>
+        <div><b>2015–2020</b><span>Panel de expertos de las Guías Alimentarias de Puerto Rico.</span></div>
+        <div><b>2019–2026</b><span>Dietista clínica en Professional Hospital Guaynabo. De 2019 a 2023, también en el Centro Universitario de Medicina Integral y Complementaria.</span></div>
+        <div><b>2021</b><span>Funda Back to Wellness PR.</span></div>
+        <div><b>2022–2023</b><span>Junta de gobierno del Colegio de Nutricionistas y Dietistas de PR y coordinadora de su certificación en nutrición deportiva.</span></div>
+        <div><b>2024</b><span>Equipo de nutrición del Equipo Nacional de Surfing en los ISA World Surfing Games, Arecibo.</span></div>
+        <div><b>2025–hoy</b><span>Profesora en la Universidad del Sagrado Corazón: nutrición, rendimiento humano y salud integral.</span></div>
+      </div>
+      <div class="media">
+        <h3>En los medios y en conferencias</h3>
+        <p>Primera Hora · El Nuevo Día (“Sana Sabrosura”) · Triunfo 96.9 FM (“Gozando en salud”) · Supermercados Selectos (“Expertos Selectos”) · Dietista oficial del PR World Salsa Congress · Conferencista en la Sociedad Puertorriqueña de Pediatría, la Academia de Nutrición y Dietética de PR y la convención médica de Ashford Presbyterian.</p>
       </div>
     </div>
   </div>
@@ -504,9 +465,9 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
       <div class="step">
         <span>1 · Servicio</span>
         <div class="opts" id="svcOpts">
-          <button class="opt" type="button" aria-pressed="true">Evaluación inicial <small>60 min</small></button>
-          <button class="opt" type="button" aria-pressed="false">Seguimiento <small>30 min</small></button>
-          <button class="opt" type="button" aria-pressed="false">Nutrición deportiva <small>60 min</small></button>
+          <button class="opt" type="button" aria-pressed="true">Nutrición clínica <small>Evaluación inicial</small></button>
+          <button class="opt" type="button" aria-pressed="false">Nutrición deportiva <small>Evaluación inicial</small></button>
+          <button class="opt" type="button" aria-pressed="false">Seguimiento <small>Pacientes activos</small></button>
         </div>
       </div>
       <div class="step">
@@ -526,7 +487,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
     <div class="foot">
       <div>
         <h3>Back to Wellness PR</h3>
-        <p>Lcda. Carolyn Landrau, Nutricionista-Dietista. Terapia médico-nutricional, nutrición deportiva, Ayurveda y yoga.</p>
+        <p>Lcda. Carolyn Landrau, Nutricionista-Dietista. Nutrición clínica y nutrición deportiva.</p>
       </div>
       <div>
         <h4>Contacto</h4>
@@ -542,7 +503,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
     </div>
     <div class="foot-bottom">
       <span>© 2026 Back to Wellness PR. La información es educativa y no sustituye una consulta.</span>
-      <span>Fotos: Unsplash (Daniel Reyes, Reiseuhu, Ty Feague y otros).</span>
+      <span>Fotos: Unsplash (Daniel Reyes, Reiseuhu, B Y G y otros).</span>
     </div>
   </div>
 </footer>
@@ -556,8 +517,7 @@ document.getElementById('pbLink').href = PB_BOOKING_URL;
 /* ---------- escáner ---------- */
 const scan = document.getElementById('escaner'), plate = document.getElementById('plate');
 const pins = [...plate.querySelectorAll('.pin')];
-const R = { kcal: rKcal, veg: rVeg, cook: rCook, fib: rFib };
-const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+const R = [...document.querySelectorAll('.readout b')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let auto = null;
 
@@ -567,11 +527,7 @@ function render(p) {
   const line = p * 100;
   pins.forEach(el => el.classList.toggle('on', el.classList.contains('bad') ? +el.dataset.y > line + 3 : +el.dataset.y < line - 3));
   const done = p > 0.97;
-  R.kcal.textContent = lerp(1150, 620, p).toLocaleString('en-US') + ' kcal';
-  R.veg.textContent = lerp(0, 50, p) + ' % del plato';
-  R.fib.textContent = lerp(4, 12, p) + ' g';
-  R.cook.textContent = p < 0.5 ? 'Frito' : 'Horno y vapor';
-  for (const el of Object.values(R)) { el.classList.toggle('good', p >= 0.5); el.classList.toggle('bad', p < 0.5); }
+  for (const el of R) { const ok = p >= 0.5; el.textContent = ok ? el.dataset.b : el.dataset.a; el.classList.toggle('good', ok); el.classList.toggle('bad', !ok); }
   scanTitle.textContent = done ? 'Mismo hambre, plato balanceado.' : 'El mismo almuerzo, otra decisión.';
 }
 function fromScroll() {
@@ -597,15 +553,14 @@ function play(to) {
 scanBtn.onclick = () => play(1);
 resetBtn.onclick = () => play(0);
 
-/* ---------- macros: aparecen al entrar ---------- */
-const macros = document.getElementById('macros');
+/* ---------- proceso: los pasos aparecen uno a uno ---------- */
+const proc = document.getElementById('proceso');
 new IntersectionObserver((es, o) => es.forEach(e => {
   if (!e.isIntersecting) return;
-  macros.querySelector('.cards').classList.add('in');
-  macros.querySelectorAll('.mcard').forEach((c, i) => c.style.transitionDelay = (i * 0.14) + 's, ' + (i * 0.14) + 's, 0s, 0s');
-  macros.querySelectorAll('.energy-bar i').forEach((b, i) => setTimeout(() => b.style.width = b.dataset.w + '%', i * 250));
+  proc.querySelector('.steps').classList.add('in');
+  proc.querySelectorAll('.step-card').forEach((c, i) => c.style.transitionDelay = (i * 0.14) + 's, ' + (i * 0.14) + 's, 0s, 0s');
   o.disconnect();
-}), { threshold: 0.2 }).observe(macros);
+}), { threshold: 0.2 }).observe(proc);
 
 /* ---------- reservas (vista previa; la reserva real se hace en Practice Better) ---------- */
 document.querySelectorAll('#svcOpts .opt').forEach((b, _, all) => b.onclick = () => all.forEach(x => x.setAttribute('aria-pressed', x === b)));
