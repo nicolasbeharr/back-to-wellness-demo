@@ -60,6 +60,8 @@ h2{font-size:clamp(34px,4.4vw,58px)}
 @media (max-width:900px){.nav ul{display:none}}
 .btn{white-space:nowrap}
 @media (max-width:520px){.brand small{display:none}.brand b{font-size:18px}.nav .btn{padding:0 18px}}
+.brand img{flex:none;max-width:none}
+@media (max-width:360px){.nav .wrap{gap:10px}.nav .btn{padding:0 14px;font-size:14px}.brand img{height:40px!important}}
 
 /* hero */
 .hero{min-height:calc(100vh - 72px);display:grid;align-items:center;padding:48px 0}
@@ -84,7 +86,7 @@ h2{font-size:clamp(34px,4.4vw,58px)}
 
 /* ===== scanner ===== */
 .scan{position:relative;height:210vh;background:var(--forest);color:#f3efe4}
-.scan-stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.scan-stage{position:sticky;top:0;height:100vh;height:100svh;padding-top:72px;display:flex;align-items:center;overflow:hidden}
 .scan .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
 .scan .eyebrow{color:var(--mango)}
 .scan h2{margin:14px 0 18px}
@@ -100,7 +102,7 @@ h2{font-size:clamp(34px,4.4vw,58px)}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(79,193,193,0)}100%{box-shadow:0 0 0 0 rgba(79,193,193,0)}}
 .btn-outline-light{background:transparent;color:#f3efe4;box-shadow:inset 0 0 0 1.5px rgba(243,239,228,.4)}
 
-.plate-wrap{position:relative;width:min(560px,100%);aspect-ratio:1;margin-inline:auto}
+.plate-wrap{position:relative;width:min(560px,100%,100vh - 190px);aspect-ratio:1;margin-inline:auto}
 .plate-ring{position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(79,193,193,.35)}
 .plate-ring::before,.plate-ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(243,239,228,.08)}
 .corner{position:absolute;width:34px;height:34px;border:2px solid var(--mango);opacity:.85}
@@ -130,19 +132,24 @@ h2{font-size:clamp(34px,4.4vw,58px)}
 .scan-progress .bar i{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--mango)}
 .quote{margin-top:26px;padding-left:18px;border-left:2px solid var(--mango);font-family:var(--serif);font-size:18px;font-weight:500;color:rgba(243,239,228,.9);max-width:46ch;opacity:calc((var(--p,0) - .8) * 5);transition:opacity .2s}
 .quote cite{display:block;margin-top:6px;font:500 13px var(--sans);font-style:normal;color:rgba(243,239,228,.85)}
+@media (min-width:901px) and (max-height:800px){.scan h2{font-size:40px;margin:0 0 12px}.scan .lead{font-size:17px}.readout,.scan-actions{margin-top:18px}.chip{padding:10px 14px}.chip b{font-size:22px}.scan .quote{display:none}}
+@media (max-height:700px){.scan-progress{display:none}}
 @media (max-width:900px){
   .scan{height:200vh}
-  .scan-stage{padding-top:84px;align-items:flex-start}
   .scan .wrap{grid-template-columns:1fr;gap:26px}
   .scan-text{order:2}
   .scan h2{font-size:30px;margin:8px 0 8px}
-  .scan .lead{font-size:15px}
-  .readout{margin-top:14px;gap:8px}.chip{padding:10px 12px}.chip b{font-size:20px}
-  .plate-wrap{width:min(320px,74vw)}
+  .scan .lead{font-size:15px;line-height:1.45}
+  .readout{margin-top:14px;gap:8px}.chip{padding:7px 12px}.chip b{font-size:18px;white-space:nowrap}
+  .plate-wrap{width:min(320px,74vw,100vh - 440px);width:min(320px,74vw,100svh - 440px)}
+  .scan .wrap{gap:38px}
   .scan-actions,.quote{display:none}
   .pin span{font-size:11px;padding:4px 8px}
   .scan-progress{display:none}
 }
+@media (max-width:900px) and (min-height:900px) and (min-width:600px){.plate-wrap{width:440px}.scan .wrap{gap:64px}.scan .lead{font-size:18px}.scan h2{font-size:40px}}
+@media (max-width:900px) and (max-height:620px){.readout{display:none}.plate-wrap{width:min(74vw,100vh - 340px);width:min(74vw,100svh - 340px)}}
+@media (max-width:950px) and (max-height:480px) and (orientation:landscape){.scan .wrap{grid-template-columns:1fr 1fr}.scan-text{order:0}.readout,.scan-actions,.scan-progress{display:none}.plate-wrap{width:calc(100vh - 150px);width:calc(100svh - 150px)}}
 
 /* ===== proceso ===== */
 .process{padding:120px 0;background:var(--cream)}
@@ -233,6 +240,7 @@ h2{font-size:clamp(34px,4.4vw,58px)}
 .opt:active{transform:scale(.99)}
 .opt small{color:var(--muted);font-size:13px}
 .opt[aria-pressed="true"]{border-color:var(--forest);background:#e3f3f0}
+#booker [hidden]{display:none}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .f-row label{font-size:14px;font-weight:600}
 .f-row input,.f-row select{display:block;width:100%;height:50px;margin-top:8px;padding:0 14px;border-radius:12px;border:1.5px solid #7f9a97;background:#fff;color:var(--ink);font:500 16px var(--sans)}
@@ -243,7 +251,7 @@ h2{font-size:clamp(34px,4.4vw,58px)}
 .send .btn{justify-content:center}
 .copy{background:none;border:0;padding:8px 0;color:var(--forest);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .booker .note{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:8px}
-@media (max-width:520px){.booker{padding:22px 18px}.f-row,.send{grid-template-columns:1fr}}
+@media (max-width:520px){.pb .wrap{grid-template-columns:minmax(0,1fr)}.seg .opt{padding:12px 4px;font-size:14px}.booker{padding:22px 18px}.f-row,.send{grid-template-columns:1fr}}
 .plans{margin-top:22px;font-size:14px;color:var(--muted)}
 .plans b{color:var(--ink)}
 @media (max-width:1000px){.pb .wrap{grid-template-columns:1fr;gap:40px}.feat{grid-template-columns:1fr;margin:0}.pb .wrap{gap:28px}.pb .wrap>div{display:contents}.pb h2,.plans{margin:0}.booker{order:1}.pb .lead,.feat,.plans{order:2}}
@@ -293,7 +301,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
 </style>
 </head>
 <body>
-<!-- Demo Back to Wellness PR. Fotos de stand-in (Unsplash). Enlace de Practice Better: cambiar PB_BOOKING_URL al final del archivo. -->
+<!-- Demo Back to Wellness PR. Fotos de stand-in (Unsplash). Enlaces de Practice Better: objeto PB al final del archivo. -->
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="nav">
@@ -359,10 +367,10 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
       <div class="step">
         <span id="q1">¿Qué te trae por aquí?</span>
         <div class="opts" role="group" aria-labelledby="q1" id="svcOpts">
-          <button class="opt" type="button" aria-pressed="true" data-v="tengo una condición de salud">Tengo una condición de salud <small>Clínica</small></button>
-          <button class="opt" type="button" aria-pressed="false" data-v="quiero trabajar mi peso">Quiero trabajar mi peso <small>Clínica</small></button>
-          <button class="opt" type="button" aria-pressed="false" data-v="entreno o compito" id="optDep">Entreno o compito <small>Deportiva</small></button>
-          <button class="opt" type="button" aria-pressed="false" data-v="ya soy paciente y necesito seguimiento">Ya soy paciente <small>Seguimiento</small></button>
+          <button class="opt" type="button" aria-pressed="true" data-s="clinica" data-v="tengo una condición de salud">Tengo una condición de salud <small>Clínica</small></button>
+          <button class="opt" type="button" aria-pressed="false" data-s="clinica" data-v="quiero trabajar mi peso">Quiero trabajar mi peso <small>Clínica</small></button>
+          <button class="opt" type="button" aria-pressed="false" data-s="deportiva" data-v="entreno o compito">Entreno o compito <small>Deportiva</small></button>
+          <button class="opt" type="button" aria-pressed="false" data-s="seguimiento" data-v="ya soy paciente y necesito seguimiento">Ya soy paciente <small>Seguimiento</small></button>
         </div>
       </div>
       <div class="step">
@@ -586,9 +594,9 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
 </footer>
 
 <script>
-// Enlace de reservas de Practice Better (Configuración > Booking > Share link).
-// Vacío: el botón manda la solicitud por correo. Con enlace: abre Practice Better.
-const PB_BOOKING_URL = "";
+// Practice Better: pegar el enlace de cada servicio (My Practice > My Services > tres puntos > Share link).
+// Servicio con enlace: el botón abre ese calendario. Vacío: la solicitud sale por correo.
+const PB = { clinica: '', deportiva: '', seguimiento: '' };
 const MAIL = 'citas@backtowellnesspr.com';
 
 /* ---------- escáner ---------- */
@@ -650,7 +658,12 @@ function update() {
   const text = `Hola${n ? ', soy ' + n : ''}. Quisiera una cita ${picked('locOpts')}. En mi caso, ${picked('svcOpts')}.` +
     (plan === 'ninguno' ? ' No tengo plan médico.' : plan === 'otro' ? ' Mi plan médico no está en la lista.' : plan ? ` Mi plan médico es ${plan}.` : '');
   msg.textContent = text;
-  if (!PB_BOOKING_URL) pbLink.href = `mailto:${MAIL}?subject=${encodeURIComponent('Solicitud de cita')}&body=${encodeURIComponent(text)}`;
+  const link = PB[svcOpts.querySelector('[aria-pressed="true"]').dataset.s];
+  // con enlace, los datos se llenan en Practice Better: aquí sobran el nombre, el plan y el mensaje
+  for (const el of [booker.querySelector('.f-row'), locOpts.parentElement, msg, copyBtn]) el.hidden = !!link;
+  pbLink.textContent = link ? 'Ver horarios disponibles' : 'Enviar por correo';
+  pbLink.target = link ? '_blank' : '';
+  pbLink.href = link || `mailto:${MAIL}?subject=${encodeURIComponent('Solicitud de cita')}&body=${encodeURIComponent(text)}`;
 }
 function pick(b) { for (const x of b.parentElement.children) x.setAttribute('aria-pressed', x === b); update(); }
 document.querySelectorAll('#booker .opt').forEach(b => b.onclick = () => pick(b));
@@ -662,7 +675,6 @@ copyBtn.onclick = async () => {
   catch { getSelection().selectAllChildren(msg); copyBtn.textContent = 'Texto seleccionado: cópialo'; }
   setTimeout(() => copyBtn.textContent = 'Copiar mensaje', 2500);
 };
-if (PB_BOOKING_URL) Object.assign(pbLink, { href: PB_BOOKING_URL, target: '_blank', rel: 'noopener', textContent: 'Continuar en Practice Better' });
 update();
 
 </script>
