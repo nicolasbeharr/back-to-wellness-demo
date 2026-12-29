@@ -367,9 +367,9 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
       <div class="step">
         <span id="q1">¿Qué te trae por aquí?</span>
         <div class="opts" role="group" aria-labelledby="q1" id="svcOpts">
-          <button class="opt" type="button" aria-pressed="true" data-s="clinica" data-v="tengo una condición de salud">Tengo una condición de salud <small>Clínica</small></button>
-          <button class="opt" type="button" aria-pressed="false" data-s="clinica" data-v="quiero trabajar mi peso">Quiero trabajar mi peso <small>Clínica</small></button>
-          <button class="opt" type="button" aria-pressed="false" data-s="deportiva" data-v="entreno o compito">Entreno o compito <small>Deportiva</small></button>
+          <button class="opt" type="button" aria-pressed="true" data-s="inicial" data-v="tengo una condición de salud">Tengo una condición de salud <small>Clínica</small></button>
+          <button class="opt" type="button" aria-pressed="false" data-s="inicial" data-v="quiero trabajar mi peso">Quiero trabajar mi peso <small>Clínica</small></button>
+          <button class="opt" type="button" aria-pressed="false" data-s="inicial" data-v="entreno o compito">Entreno o compito <small>Deportiva</small></button>
           <button class="opt" type="button" aria-pressed="false" data-s="seguimiento" data-v="ya soy paciente y necesito seguimiento">Ya soy paciente <small>Seguimiento</small></button>
         </div>
       </div>
@@ -385,11 +385,13 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
         <label>Tu nombre<input id="fName" type="text" autocomplete="name" maxlength="60"></label>
         <label>Plan médico<select id="fPlan"><option value="">Escoge uno</option><option>MMM Advantage</option><option>MMM Vital</option><option>Medicare Tradicional</option><option>Humana Comercial</option><option>Humana Advantage</option><option>MCS</option><option value="otro">Otro</option><option value="ninguno">Sin plan médico</option></select></label>
       </div>
+      <p class="msg" id="pbInfo" hidden>Se abre el calendario de Carolyn en Practice Better. Ahí escoges el día, la hora y si la cita es presencial, por teléfono o por video.</p>
       <p class="msg" id="msg" aria-live="polite"></p>
       <div class="send">
         <a class="btn btn-main" id="pbLink" href="mailto:citas@backtowellnesspr.com">Enviar por correo</a>
         <a class="btn btn-ghost" href="tel:+17872362602">Llamar</a>
       </div>
+      <p class="note" id="alt" hidden><span>¿No ves un horario que te sirva? <a id="altMail" href="mailto:citas@backtowellnesspr.com">Escríbenos</a> o llama.</span></p>
       <p class="note"><button class="copy" id="copyBtn" type="button">Copiar mensaje</button><a href="https://my.practicebetter.io/" target="_blank" rel="noopener">Entrar al portal de pacientes</a></p>
     </form>
   </div>
@@ -596,7 +598,8 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
 <script>
 // Practice Better: pegar el enlace de cada servicio (My Practice > My Services > tres puntos > Share link).
 // Servicio con enlace: el botón abre ese calendario. Vacío: la solicitud sale por correo.
-const PB = { clinica: '', deportiva: '', seguimiento: '' };
+const PB_BASE = 'https://backtowellnesspr.practicebetter.io/#/6735fe8df80ec2dc5a93686c/bookings?s=';
+const PB = { inicial: PB_BASE + '6735ffd6f80ec2dc5a9372c7', seguimiento: PB_BASE + '6925d4d79b39f87f89b40551' };
 const MAIL = 'citas@backtowellnesspr.com';
 
 /* ---------- escáner ---------- */
@@ -655,15 +658,17 @@ drawRoute();
 const picked = id => document.querySelector(`#${id} [aria-pressed="true"]`).dataset.v;
 function update() {
   const n = fName.value.trim(), plan = fPlan.value;
-  const text = `Hola${n ? ', soy ' + n : ''}. Quisiera una cita ${picked('locOpts')}. En mi caso, ${picked('svcOpts')}.` +
+  const text = `Hola${n ? ', soy ' + n : ''}. Quisiera una cita${PB[svcOpts.querySelector('[aria-pressed="true"]').dataset.s] ? '' : ' ' + picked('locOpts')}. En mi caso, ${picked('svcOpts')}.` +
     (plan === 'ninguno' ? ' No tengo plan médico.' : plan === 'otro' ? ' Mi plan médico no está en la lista.' : plan ? ` Mi plan médico es ${plan}.` : '');
   msg.textContent = text;
   const link = PB[svcOpts.querySelector('[aria-pressed="true"]').dataset.s];
   // con enlace, los datos se llenan en Practice Better: aquí sobran el nombre, el plan y el mensaje
   for (const el of [booker.querySelector('.f-row'), locOpts.parentElement, msg, copyBtn]) el.hidden = !!link;
+  pbInfo.hidden = alt.hidden = !link;
   pbLink.textContent = link ? 'Ver horarios disponibles' : 'Enviar por correo';
   pbLink.target = link ? '_blank' : '';
-  pbLink.href = link || `mailto:${MAIL}?subject=${encodeURIComponent('Solicitud de cita')}&body=${encodeURIComponent(text)}`;
+  altMail.href = `mailto:${MAIL}?subject=${encodeURIComponent('Solicitud de cita')}&body=${encodeURIComponent(text)}`;
+  pbLink.href = link || altMail.href;
 }
 function pick(b) { for (const x of b.parentElement.children) x.setAttribute('aria-pressed', x === b); update(); }
 document.querySelectorAll('#booker .opt').forEach(b => b.onclick = () => pick(b));
