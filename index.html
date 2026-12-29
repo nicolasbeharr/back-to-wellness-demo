@@ -61,7 +61,7 @@ h2{font-size:clamp(34px,4.4vw,58px)}
 .btn{white-space:nowrap}
 @media (max-width:520px){.brand small{display:none}.brand b{font-size:18px}.nav .btn{padding:0 18px}}
 .brand img{flex:none;max-width:none}
-@media (max-width:360px){.nav .wrap{gap:10px}.nav .btn{padding:0 14px;font-size:14px}.brand img{height:40px!important}}
+@media (max-width:360px){h2{font-size:31px}.nav .wrap{gap:10px}.nav .btn{padding:0 14px;font-size:14px}.brand img{height:40px!important}}
 
 /* hero */
 .hero{min-height:calc(100vh - 72px);display:grid;align-items:center;padding:48px 0}
@@ -71,7 +71,7 @@ h2{font-size:clamp(34px,4.4vw,58px)}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
 .facts{display:flex;gap:36px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 .facts b{font-family:var(--serif);font-size:36px;font-weight:600;display:block;line-height:1;color:var(--forest)}
-.facts span{font-size:14px;color:var(--muted)}
+.facts span{display:block;margin-top:6px;line-height:1.3;font-size:14px;color:var(--muted)}
 .hero-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--sage)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .hero-photo:hover img{transform:scale(1.03)}
@@ -348,8 +348,8 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
       </div>
       <div class="facts" data-enter="3">
         <div><b>2008</b><span>inicio de mi carrera</span></div>
-        <div><b>4</b><span>planes médicos aceptados</span></div>
-        <div><b>2024</b><span>ISA World Surfing Games</span></div>
+        <div><b>4</b><span>planes médicos</span></div>
+        <div><b>2024</b><span>mundial de surfing</span></div>
       </div>
     </div>
     <figure class="hero-photo" data-enter="2">
@@ -417,9 +417,9 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
     <div class="wrap">
       <div class="scan-text">
                 <h2 id="scanTitle">El mismo almuerzo, otra decisión.</h2>
-        <p class="lead" id="scanLead">Observa cómo cambia el plato al bajar. Es solo un ejemplo: las porciones y los alimentos de tu plan los determino en consulta, después de evaluarte.</p>
+        <p class="lead" id="scanLead">Desliza hacia abajo y observa cómo cambia el plato. Es solo un ejemplo: las porciones y los alimentos de tu plan los determino en consulta, después de evaluarte.</p>
         <div class="readout" aria-live="polite">
-          <div class="chip"><span>Vegetales</span><b data-a="Ausentes" data-b="Protagonistas" class="bad">Ausentes</b></div>
+          <div class="chip"><span>Vegetales</span><b data-a="No incluye" data-b="Abundantes" class="bad">No incluye</b></div>
           <div class="chip"><span>Cocción</span><b data-a="Frito" data-b="Horno y vapor" class="bad">Frito</b></div>
           <div class="chip"><span>Granos</span><b data-a="Refinados" data-b="Integrales" class="bad">Refinados</b></div>
           <div class="chip"><span>Proteína</span><b data-a="Procesada" data-b="Magra" class="bad">Procesada</b></div>
@@ -443,7 +443,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
         <div class="pin bad" data-y="22" style="left:42%;top:22%"><span>Pan refinado</span></div>
         <div class="pin bad left" data-y="50" style="left:20%;top:50%"><span>Papas fritas</span></div>
         <div class="pin bad" data-y="36" style="left:62%;top:36%"><span>Huevo frito</span></div>
-        <div class="pin bad" data-y="76" style="left:48%;top:76%"><span>Salsas y mayo</span></div>
+        <div class="pin bad" data-y="76" style="left:48%;top:76%"><span>Salsas y mayonesa</span></div>
         <div class="pin good left" data-y="30" style="left:30%;top:30%"><span>Vegetales</span></div>
         <div class="pin good" data-y="55" style="left:76%;top:55%"><span>Proteína magra</span></div>
         <div class="pin good" data-y="86" style="left:44%;top:86%"><span>Grano integral</span></div>
@@ -487,7 +487,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
 
 <section class="services" id="servicios">
   <div class="wrap">
-    <h2 style="max-width:20ch">Dos especialidades, un mismo enfoque: tu salud.</h2>
+    <h2 style="max-width:20ch">Dos especialidades, <span style="display:inline-block">un mismo enfoque:</span> <span style="white-space:nowrap">tu salud.</span></h2>
     <div class="pillars">
       <article class="pillar">
         <div class="pic"><img src="img/consulta.webp" alt="Consulta de nutrición con un plan escrito sobre la mesa" loading="lazy" width="1400" height="1179"></div>
@@ -495,7 +495,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
           <h3>Nutrición clínica</h3>
           <p>Terapia médico-nutricional: la alimentación como parte de tu tratamiento. Trabajé varios años como dietista clínica en Professional Hospital Guaynabo y aplico esa experiencia en cada plan, en coordinación con tu médico.</p>
           <h4>Condiciones que atiendo</h4>
-          <div class="chips"><span>Diabetes</span><span>Condiciones cardiovasculares</span><span>Condiciones gastrointestinales</span><span>Nutrición oncológica</span><span>Desórdenes metabólicos</span><span>Control de peso</span></div>
+          <div class="chips"><span>Diabetes</span><span>Condiciones cardiovasculares</span><span>Condiciones gastrointestinales</span><span>Nutrición durante el cáncer</span><span>Desórdenes metabólicos</span><span>Control de peso</span></div>
           <h4>Qué incluye</h4>
           <ul class="incl"><li>Evaluación nutricional completa</li><li>Plan individual según tu diagnóstico</li><li>Educación para entender tu condición</li><li>Seguimiento y ajustes</li></ul>
           <a class="btn btn-main" href="#citas" data-pick="0">Coordinar cita clínica</a>
@@ -507,7 +507,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
           <h3>Nutrición deportiva</h3>
           <p>Apoyo nutricional para el entrenamiento, la competencia y la recuperación. Fui nutricionista de la Federación de Surfing de PR en los ISA World Surfing Games 2024 en Arecibo y coordiné la certificación de nutrición deportiva del Colegio de Nutricionistas y Dietistas de PR. Soy profesora de nutrición y rendimiento humano en la Universidad del Sagrado Corazón.</p>
           <h4>A quiénes atiendo</h4>
-          <div class="chips"><span>Atletas de alto rendimiento</span><span>Surfistas</span><span>Corredores</span><span>Gimnasio y fuerza</span><span>Atletas adolescentes</span></div>
+          <div class="chips"><span>Atletas de alto rendimiento</span><span>Surfistas</span><span>Corredores</span><span>Personas que entrenan en el gimnasio</span><span>Atletas adolescentes</span></div>
           <h4>Qué incluye</h4>
           <ul class="incl"><li>Plan según tu deporte, tu temporada y tu horario de entrenamiento</li><li>Estrategia de hidratación</li><li>Plan para el día de competencia</li><li>Recuperación después de entrenar</li></ul>
           <a class="btn btn-light" href="#citas" data-pick="2">Coordinar cita deportiva</a>
@@ -533,12 +533,12 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
       <details class="path"><summary>Ver mi trayectoria completa</summary>
       <div class="timeline">
         <div><b>2008–2010</b><span>Nutricionista en Bill's Kitchen, con pacientes que viven con VIH: evaluaciones, visitas al hogar y trabajo en equipo interdisciplinario.</span></div>
-        <div><b>2010–2017</b><span>Dietista en Telemedik: manejo de enfermedades crónicas, coaching por teléfono y programas de bienestar corporativo. Preceptora de internos de dietética.</span></div>
-        <div><b>2015–2020</b><span>Panel de expertos de las Guías Alimentarias de Puerto Rico.</span></div>
+        <div><b>2010–2017</b><span>Dietista en Telemedik: manejo de enfermedades crónicas, orientación por teléfono y programas de bienestar corporativo. Preceptora de internos de dietética.</span></div>
+        <div><b>2015–2020</b><span>Miembro del panel de expertos de las Guías Alimentarias de Puerto Rico.</span></div>
         <div><b>2019</b><span>Dietista clínica en Professional Hospital Guaynabo. De 2019 a 2023, también en el Centro Universitario de Medicina Integral y Complementaria.</span></div>
         <div><b>2021</b><span>Fundé Back to Wellness PR.</span></div>
-        <div><b>2022–2023</b><span>Junta de gobierno del Colegio de Nutricionistas y Dietistas de PR y coordinadora de la certificación en nutrición deportiva.</span></div>
-        <div><b>2024</b><span>Equipo de nutrición del Equipo Nacional de Surfing en los ISA World Surfing Games, Arecibo.</span></div>
+        <div><b>2022–2023</b><span>Miembro de la junta de gobierno del Colegio de Nutricionistas y Dietistas de PR y coordinadora de la certificación en nutrición deportiva.</span></div>
+        <div><b>2024</b><span>Nutricionista del Equipo Nacional de Surfing en los ISA World Surfing Games, Arecibo.</span></div>
         <div><b>2025–hoy</b><span>Profesora en la Universidad del Sagrado Corazón: nutrición, rendimiento humano y salud integral.</span></div>
       </div></details>
       <div class="media">
@@ -554,8 +554,8 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
     <div>
       <h2>Ubicaciones y planes médicos</h2>
       <div class="places">
-        <div><h3>Bayamón</h3><p>Consultorio en CA Medical, Ave. Laurel<br><a href="https://www.google.com/maps/search/?api=1&query=CA+Medical+Ave.+Laurel+Bayam%C3%B3n+PR" target="_blank" rel="noopener">Ver direcciones</a></p></div>
-        <div><h3>Caguas</h3><p>Atiendo mediante cita previa. La dirección se confirma al coordinar.</p></div>
+        <div><h3>Bayamón</h3><p>Consultorio en CA Medical, Ave. Laurel<br><a href="https://www.google.com/maps/search/?api=1&query=CA+Medical+Ave.+Laurel+Bayam%C3%B3n+PR" target="_blank" rel="noopener">Cómo llegar</a></p></div>
+        <div><h3>Caguas</h3><p>Atiendo mediante cita previa. La dirección se confirma al coordinar la cita.</p></div>
       </div>
       <p class="accept"><b>Planes médicos que acepto</b>MMM Advantage, MMM Vital, Medicare Tradicional y MCS.</p>
     </div>
