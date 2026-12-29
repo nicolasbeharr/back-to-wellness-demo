@@ -400,7 +400,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
         <label>Tu nombre<input id="fName" type="text" autocomplete="name" maxlength="60"></label>
         <label>Plan médico<select id="fPlan"><option value="">Escoge uno</option><option>MMM Advantage</option><option>MMM Vital</option><option>Medicare Tradicional</option><option>MCS</option><option value="otro">Otro</option><option value="ninguno">Sin plan médico</option></select></label>
       </div>
-      <p class="msg" id="pbInfo" hidden>Selecciona la fecha, la hora y la modalidad: presencial, por teléfono o por videollamada.<b id="price"></b></p>
+      <p class="msg" id="pbInfo" hidden>Selecciona la fecha, la hora y la modalidad: presencial, por teléfono o por videollamada.<b id="price"></b>Con plan médico, aplica el deducible que establece tu cubierta.</p>
       <p class="msg" id="msg" aria-live="polite"></p>
       <div class="send">
         <a class="btn btn-main" id="pbLink" href="mailto:clandrau@backtowellnesspr.com">Enviar por correo</a>
@@ -568,7 +568,7 @@ footer a:hover{background-size:100% 1px;color:#f3efe4}
     <h2>Preguntas frecuentes</h2>
     <div>
       <details open><summary>¿En qué consiste la primera consulta?</summary><p>Es una evaluación nutricional. Conversamos sobre tu salud, tu rutina y tus metas, y reviso tu información para determinar cómo trabajar tu caso.</p></details>
-      <details><summary>¿Cuál es el costo de la consulta?</summary><p>Sin plan médico, la consulta inicial cuesta $85 y la cita de seguimiento $50. Con uno de los planes que acepto, el costo depende de tu deducible.</p></details>
+      <details><summary>¿Cuál es el costo de la consulta?</summary><p>El costo privado es de $85 por la consulta inicial y $50 por la cita de seguimiento. Si utilizas uno de los planes médicos que acepto, aplica el deducible que establece tu cubierta.</p></details>
       <details><summary>¿Qué debo llevar a la consulta?</summary><p>Tus laboratorios más recientes, si los tienes, la lista de tus medicamentos y tu tarjeta del plan médico.</p></details>
       <details><summary>¿Es posible recibir un plan sin una consulta?</summary><p>No. Un plan que funciona para otra persona puede no ser adecuado para ti. Por tu seguridad, preparo cada plan a partir de una evaluación.</p></details>
       <details><summary>¿Atiendes a atletas y a personas activas?</summary><p>Sí. La nutrición deportiva es una de mis dos áreas de especialidad. Al coordinar tu cita, selecciona “Rendimiento deportivo”.</p></details>
@@ -686,7 +686,7 @@ function update() {
   // con enlace, los datos se llenan en Practice Better: aquí sobran el nombre, el plan y el mensaje
   for (const el of [booker.querySelector('.f-row'), locOpts.parentElement, msg, copyBtn]) el.hidden = !!link;
   pbInfo.hidden = alt.hidden = !link;
-  price.textContent = (picked('svcOpts') === 'cita de seguimiento' ? 'Seguimiento: $50' : 'Consulta inicial: $85') + ' sin plan médico. Con plan, según tu deducible.';
+  price.textContent = (picked('svcOpts') === 'cita de seguimiento' ? 'Cita de seguimiento: $50' : 'Consulta inicial: $85') + ' (pago privado)';
   pbLink.textContent = link ? 'Ver horarios disponibles' : 'Enviar por correo';
   pbLink.target = link ? '_blank' : '';
   altMail.href = `mailto:${MAIL}?subject=${encodeURIComponent('Solicitud de cita')}&body=${encodeURIComponent(text)}`;
